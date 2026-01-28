@@ -1,0 +1,68 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "Bài viết đầu tiênaaaa cua cong son",
+      "body": "Đây là nội dung của bài viết đầu tiên. Chào mừng bạn đến với ứng dụng quản lý posts.",
+      "isDeleted": false
+    },
+    {
+      "id": "2",
+      "title": "Hướng dẫn sử dụng JSON Server",
+      "body": "JSON Server giúp bạn tạo REST API nhanh chóng để phát triển và test ứng dụng front-end.",
+      "isDeleted": false
+    },
+    {
+      "id": "3",
+      "title": "Bài viết đã xoá mẫu",
+      "body": "Đây là bài viết đã được xoá mềm để demo chức năng.",
+      "isDeleted": true
+    },
+    {
+      "id": "4",
+      "title": "trinh cogn son ",
+      "body": "trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son ",
+      "isDeleted": true
+    },
+    {
+      "id": "5",
+      "title": "trinh cogn son trinh cogn son trinh cogn son trinh cogn son ",
+      "body": "trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son trinh cogn son ",
+      "isDeleted": false
+    }
+  ],
+  "comments": [
+    {
+      "id": "1",
+      "postId": "1",
+      "name": "Trịnh Công Sơn",
+      "email": "trinhcongson@email.com",
+      "body": "Bài viết rất hay!aaaa",
+      "isDeleted": false
+    },
+    {
+      "id": "2",
+      "postId": "1",
+      "name": "Trần Thị B",
+      "email": "tranthib@email.com",
+      "body": "Cảm ơn bạn đã chia sẻ!",
+      "isDeleted": false
+    },
+    {
+      "id": "3",
+      "postId": "2",
+      "name": "Lê Văn C",
+      "email": "levanc@email.com",
+      "body": "JSON Server thật tiện lợi!",
+      "isDeleted": false
+    },
+    {
+      "id": "4",
+      "postId": "2",
+      "name": "aaa",
+      "email": "a@gmail.com",
+      "body": "aaa",
+      "isDeleted": false
+    }
+  ]
+}

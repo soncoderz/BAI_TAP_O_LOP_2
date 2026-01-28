@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Posts & Comments - JSON Server</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-blog"></i>
+                    <span>Post Manager</span>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span id="totalPosts">0</span>
+                        <small>Posts</small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-trash-alt"></i>
+                        <span id="deletedPosts">0</span>
+                        <small>Đã xoá</small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-comments"></i>
+                        <span id="totalComments">0</span>
+                        <small>Comments</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Actions -->
+            <aside class="sidebar">
+                <div class="action-card">
+                    <h3><i class="fas fa-plus-circle"></i> Tạo Post Mới</h3>
+                    <form id="postForm" class="form-group">
+                        <input type="hidden" id="postId">
+                        <div class="input-group">
+                            <label for="postTitle">Tiêu đề</label>
+                            <input type="text" id="postTitle" placeholder="Nhập tiêu đề" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="postBody">Nội dung</label>
+                            <textarea id="postBody" placeholder="Nhập nội dung" rows="4" required></textarea>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary" id="postSubmitBtn">
+                                <i class="fas fa-save"></i> Lưu Post
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="postCancelBtn" style="display:none;">
+                                <i class="fas fa-times"></i> Huỷ
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="action-card">
+                    <h3><i class="fas fa-filter"></i> Bộ lọc</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="radio" name="filterPosts" value="all" checked>
+                            <span>Tất cả</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="filterPosts" value="active">
+                            <span>Đang hoạt động</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="radio" name="filterPosts" value="deleted">
+                            <span>Đã xoá</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Posts List -->
+            <section class="posts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-newspaper"></i> Danh sách Posts</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchPosts" placeholder="Tìm kiếm posts...">
+                    </div>
+                </div>
+                <div id="postsContainer" class="posts-grid">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Comment Modal -->
+        <div id="commentModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-comments"></i> Comments cho Post: <span id="modalPostTitle"></span></h2>
+                    <button class="close-modal" onclick="closeCommentModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Comment Form -->
+                    <form id="commentForm" class="comment-form">
+                        <input type="hidden" id="commentId">
+                        <input type="hidden" id="commentPostId">
+                        <div class="comment-form-row">
+                            <div class="input-group">
+                                <label for="commentName">Tên</label>
+                                <input type="text" id="commentName" placeholder="Nhập tên" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="commentEmail">Email</label>
+                                <input type="email" id="commentEmail" placeholder="Nhập email" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="commentBody">Nội dung comment</label>
+                            <textarea id="commentBody" placeholder="Nhập nội dung comment" rows="3" required></textarea>
+                        </div>
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary" id="commentSubmitBtn">
+                                <i class="fas fa-plus"></i> Thêm Comment
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="commentCancelBtn" style="display:none;">
+                                <i class="fas fa-times"></i> Huỷ
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Comments List -->
+                    <div id="commentsContainer" class="comments-list">
+                        <!-- Comments will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
